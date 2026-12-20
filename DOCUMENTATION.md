@@ -1,36 +1,36 @@
-# เอกสารวิเคราะห์การทำงานเชิงลึก: Honda K-Line Flasher & Protocols
+# In-depth Work Analysis Document: Honda K-Line Flasher & Protocols
 
-เอกสารนี้รวบรวมข้อมูลเชิงเทคนิค การทำงานของวงจรฮาร์ดแวร์ โปรโตคอลการสื่อสาร K-Line (ISO 14230 / KWP2000), สูตรคณิตศาสตร์ Seed-Key, การคำนวณ Checksum, และโครงสร้างแพ็กเก็ตของกล่อง ECM มอเตอร์ไซค์ Honda ทั้งหมด
-
----
-
-## 1. การทำงานของชั้นกายภาพ (Physical Layer & Hardware)
-
-### โครงสร้างสาย K-Line
-- **ลักษณะการสื่อสาร**: Single-wire Half-Duplex (สายเส้นเดียว ส่งและรับบนสายเดียวกัน)
-- **ระดับแรงดัน**: 0V - 12V (Low = Dominant/0V, High = Recessive/12V Pull-up)
-- **ชิปเชื่อมต่อ**: FTDI FT232RL / FT232R ต่อร่วมกับตัวแปลงระดับแรงดัน (K-Line Transceiver เช่น L9637D, MC33660 หรือวงจรทรานซิสเตอร์ Pull-up 510 $\Omega$ เข้า 12V)
-- **ปรากฏการณ์ TX Echo**: เนื่องจากสาย TX และ RX เชื่อมต่อกันที่สาย K-Line เมื่อคอมพิวเตอร์ส่งข้อมูลออกไป ข้อมูลที่ส่งจะสะท้อนกลับมาที่พอร์ต RX ทันที โปรแกรมจึงต้องกรองข้อมูล Echo ความยาวเท่ากับขนาดคำสั่งที่ส่งออกไปก่อนที่จะอ่านข้อมูลตอบกลับจากกล่อง ECM
+In-depth Work Analysis Document K-Line (ISO 14230 / KWP2000), Mathematical formulas Seed-Key, Calculation Checksum, and the packet structure of the box ECM motorcycle Honda all
 
 ---
 
-## 2. ลำดับการเริ่มต้นสื่อสาร (ISO 14230-2 Fast Initialization)
+## 1. Operation of the Physical Layer (Physical Layer & Hardware)
 
-ก่อนที่กล่อง ECM จะตอบสนอง โปรแกรมต้องส่งสัญญาณกระตุ้น (Wake-Up Pattern):
+### Cable structure K-Line
+- **Cable structure**: Single-wire Half-Duplex (A single line Transmit and receive on the same line)
+- **Voltage level**: 0V - 12V (Low = Dominant/0V, High = Recessive/12V Pull-up)
+- **Connectivity chip**: FTDI FT232RL / FT232R Connect in conjunction with a voltage level converter (K-Line Transceiver such as L9637D, MC33660 or a transistor circuit Pull-up 510 $\Omega$ enter 12V)
+- **phenomenon TX Echo**: Due to the line TX and RX When connected via the K-Line, any data transmitted by the computer is immediately echoed back to the RX port. Consequently, the software must filter out this "echo"—matching the length of the command originally sent—before it can read the actual response from the control unit. ECM
+
+---
+
+## 2. Communication Initialization Sequence (ISO 14230-2 Fast Initialization)
+
+Before the ECM responds, the program must send a wake-up signal (Wake-Up Pattern):
 
 ```mermaid
 sequenceDiagram
-    participant PC as คอมพิวเตอร์ (FTDI K-Line)
-    participant ECM as กล่อง ECM (Honda)
+    participant PC as Computer (FTDI K-Line)
+    participant ECM as ECM (Honda)
 
-    Note over PC: 1. ตั้งค่า Baud Rate = 10,400 (8N1)
-    Note over PC: 2. สลับเป็น Bit-bang ส่งสัญญาณ Low (0V) ค้าง 70ms
+    Note over PC: 1. Set Baud Rate = 10,400 (8N1)
+    Note over PC: 2. Switch to Bit-bang mode and hold the signal Low (0V) for 70ms
     PC->>ECM: Low Pulse 70ms (Fast Init Break)
-    Note over PC: 3. สลับกลับเป็น High (12V)
-    Note over PC: 4. สลับกลับเป็นโหมด UART 10,400 Baud
-    Note over PC,ECM: 5. หน่วงเวลา 130ms รอ ECM พร้อม
-    PC->>ECM: ส่ง Wake-up Packet (FE 04 72 8C)
-    ECM-->>PC: ตอบกลับสถานะพร้อมสื่อสาร
+    Note over PC: 3. Switch back to High (12V)
+    Note over PC: 4. Switch back to UART mode at 10,400 Baud
+    Note over PC,ECM: 5. Wait 130ms for the ECM to become ready
+    PC->>ECM: Send Wake-up Packet (FE 04 72 8C)
+    ECM-->>PC: Respond with readiness status for communication
 ```
 
 ---
