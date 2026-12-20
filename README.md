@@ -1,12 +1,12 @@
-# ⚡ JOSAVE TUNER - Professional Honda Motorcycle ECU Studio
+# ⚡ JOSAVE TUNER — Professional Honda Motorcycle ECU Studio
 
 <p align="center">
-  <img src="app_icon.png" width="130" height="130" alt="JOSAVE TUNER Logo" />
+  <img src="app_icon.png" width="130" height="130" alt="JOSAVE TUNER logo" />
 </p>
 
 <p align="center">
-  <b>สตูดิโอรีแมพแฟลชกล่อง ECM มอเตอร์ไซค์ Honda ระดับมืออาชีพผ่านสาย K-Line (ISO 14230 / KWP2000)</b><br>
-  รองรับทั้งการ <b>ดูดไฟล์แท้ (Flash Read / ROM Dump)</b> และ <b>อัด/เขียนไฟล์รีแมพ (Flash Write)</b> สำหรับกล่อง <b>Keihin</b> และ <b>Shindengen</b> ทุกเจเนอเรชัน
+  <b>A professional Honda motorcycle ECM remapping and flashing studio using K-Line (ISO 14230 / KWP2000).</b><br>
+  Supports both <b>stock file reading (Flash Read / ROM Dump)</b> and <b>remapped file writing (Flash Write)</b> for all generations of <b>Keihin</b> and <b>Shindengen</b> ECUs.
 </p>
 
 <p align="center">
@@ -20,119 +20,122 @@
 
 ---
 
-## 🌟 คุณสมบัติเด่น (Key Features)
+## 🌟 Key Features
 
-### 1. 📥 ดูดไฟล์จากกล่อง ECM (Flash Read / ROM Dump)
-* ดูดไฟล์ Binary (`.BIN`) แท้จากกล่อง ECM เก็บสำรองไว้ก่อนทำการจูน เพื่อความปลอดภัย 100%
-* รองรับกล่อง **Keihin** (ROM 64KB, 96KB) และ **Shindengen** (Flash ROM 512KB V850 / RH850 / RH850B)
-* ไฟล์ที่ดูดออกมาการันตีความถูกต้องไบต์ต่อไบต์ (Byte-for-byte exact) สามารถเปิดแก้ไขตารางใน TunerPro ได้ทันที
+### 1. 📥 ECM Flash Read / ROM Dump
+* Read and back up the original binary (`.BIN`) file from an ECM before tuning.
+* Supports **Keihin** ECUs (64 KB and 96 KB ROM) and **Shindengen** ECUs (512 KB V850 / RH850 / RH850B flash ROM).
+* Read files are verified byte-for-byte and can be opened in TunerPro for table editing.
 
-### 2. 📤 เขียน/อัดไฟล์ลงกล่อง ECM (Flash Write & Auto Recovery)
-* ระบบคำนวณและถอดรหัสคณิตศาสตร์ **Dynamic Seed-Key** ประจำกล่องแต่ละใบโดยอัตโนมัติ
-* ระบบถอดรหัส Key สำหรับ **Shindengen Write Key & Shindengen Recovery Key** ผ่าน Sig Block
-* ระบบความเร็วสูง **Fast Write Mode 62,500 baud** แฟลชรวดเร็วและปลอดภัย
-* ระบบจัดการ Sector Erase และ Block Write พร้อมตรวจสอบ Checksum ป้องกันกล่องล็อคหรือไฟล์เสียหาย
+### 2. 📤 ECM Flash Write and Automatic Recovery
+* Automatically calculates and decodes the **dynamic seed-key** for each ECU.
+* Decodes **Shindengen write and recovery keys** through the signature block.
+* **Fast Write Mode at 62,500 baud** enables fast, secure flashing.
+* Manages sector erasure and block writing, with checksum verification to help prevent ECU lockups and file corruption.
 
-### 3. 🔌 ระบบตรวจจับสายรีแมพ USB อัตโนมัติ (Auto USB Hot-Plug & Dual Status)
-* **ตรวจจับสายรีแมพ (FT232R USB UART / COM port)** ทันทีที่เสียบเข้าคอมพิวเตอร์แบบ Real-time
-* **แยกสถานะการทำงานออกเป็น 2 ระดับอย่างชัดเจน**:
-  * 🟢 **สถานะสายเคเบิ้ล USB**: แจ้งเตือนเมื่อเสียบสายเข้าคอมพิวเตอร์พร้อมแสดง Serial Number
-  * 🟡/🟢 **สถานะกล่อง ECM ตัวรถ**: แจ้งเตือนสถานะเมื่อต่อสายเข้ากับรถและเปิดสวิตช์กุญแจ 12V
+### 3. 🔌 Automatic USB Tuning-Cable Detection and Dual Status
+* Detects an **FT232R USB UART / COM port** in real time when the tuning cable is connected to a computer.
+* Clearly distinguishes between two connection states:
+  * 🟢 **USB cable status:** Reports when the cable is connected and displays its serial number.
+  * 🟡/🟢 **Vehicle ECM status:** Reports when the cable is connected to the motorcycle and the ignition is switched on with 12 V power available.
 
-### 4. 🔧 ระบบวิเคราะห์และรีเซ็ตกล่อง (ECM Diagnostics & Adaptations)
-* **ลบโค้ด (Clear DTC)**: ลบประวัติโค้ดความผิดปกติและไฟเอนจิ้นกะพริบ (คำสั่ง `72 05 60 01 28`)
-* **รีเซ็ต ECM (Reset ECM)**: รีเซ็ตค่าการชดเชยการจ่ายน้ำมันและค่าการเรียนรู้เซนเซอร์ (คำสั่ง `72 05 60 03 26`)
-* **รีเซ็ตแฟลชเคาท์เตอร์ Shindengen (Reset Flash Counter)**: คืนค่าจำนวนครั้งการแฟลชกลับเป็น 0
+### 4. 🔧 ECM Diagnostics and Adaptations
+* **Clear DTCs:** Clears stored diagnostic trouble codes and the flashing engine warning light using command `72 05 60 01 28`.
+* **Reset ECM:** Resets fuel compensation and sensor-learning values using command `72 05 60 03 26`.
+* **Reset Shindengen flash counter:** Returns the flash count to zero.
 
-### 5. 🛠 เครื่องมือเสริมช่างจูน (Tuner Tools Suite)
-* **ปลดรหัส TunerPro XDF & ADX**: ถอดรหัสผ่านด้วย CryptoAPI (MD5 + RC4) และลบแท็ก `<openpassword>` / `<modifypassword>` เปิดตารางจูนได้ทันที
-* **แปลงไฟล์ .ACG และ .ECU เป็น .BIN**: ถอดรหัสไฟล์ ROM ที่ถูกล็อคด้วย Rijndael (AES) คืนสภาพเป็น Binary มาตรฐาน
-* **คำนวณและแก้ไข Checksum อัตโนมัติ**: แก้ไข Checksum ไฟล์ BIN ทั้งกล่อง Keihin (8-bit) และ Shindengen (32-bit Little-Endian) โดยไม่ต้องต่อกล่อง
+### 5. 🛠 Tuner Tools Suite
+* **Unlock TunerPro XDF and ADX files:** Removes passwords using CryptoAPI (MD5 + RC4) and deletes the `<openpassword>` and `<modifypassword>` tags, allowing tuning tables to be opened.
+* **Convert `.ACG` and `.ECU` files to `.BIN`:** Decrypts ROM files protected with Rijndael (AES) and restores them to standard binary format.
+* **Calculate and repair checksums automatically:** Fixes BIN checksums for Keihin (8-bit) and Shindengen (32-bit little-endian) ECUs without connecting to an ECU.
 
-### 6. 📚 ฐานข้อมูลกล่อง ECM ครอบคลุม 265+ รุ่น (Comprehensive Database)
-* บรรจุฐานข้อมูลกล่องรถมอเตอร์ไซค์ฮอนด้าในไทยและเอเชียกว่า 265+ รุ่น พร้อมระบบค้นหาอัจฉริยะ (Instant Search):
-  * **Wave Series**: Wave 110i (ทุกปี/ทุกรหัสพาร์ท KWW, K03, K58, K1M), Wave 125i (บังลม, ปลาวาฬ, LED, S4 K73, K34), Super Cub 110
-  * **Automatic Series**: PCX 150 (KZY, K36, K97), PCX 160 (K1Z), Click 110i, Click 125i (KZR, K59, K60), Click 160 (K2S), Scoopy i (KYT, K16, K2F), Zoomer-X, Lead 125 (K12, K2T), Giorno+ (K3M), ADV 150, ADV 160, Forza 300, Forza 350 (K1B)
-  * **Sport Series**: MSX 125 / SF (K26, K26-B01, 901), CBR 150R (KPP, K45, K45R), CBR 250R/300R, CBR 500R/650R, CB 650F, CRF 250/300, Sonic 125i, Monkey 125, Dax 125, CT 125
+### 6. 📚 Comprehensive ECM Database with 265+ Models
+Includes a searchable database of more than 265 Honda motorcycle models from Thailand and across Asia, with instant search:
+* **Wave Series:** Wave 110i (all years and part codes KWW, K03, K58, K1M), Wave 125i (windshield, Whale, LED, S4 K73, K34), Super Cub 110
+* **Automatic Series:** PCX 150 (KZY, K36, K97), PCX 160 (K1Z), Click 110i, Click 125i (KZR, K59, K60), Click 160 (K2S), Scoopy i (KYT, K16, K2F), Zoomer-X, Lead 125 (K12, K2T), Giorno+ (K3M), ADV 150, ADV 160, Forza 300, Forza 350 (K1B)
+* **Sport Series:** MSX 125 / SF (K26, K26-B01, 901), CBR 150R (KPP, K45, K45R), CBR 250R/300R, CBR 500R/650R, CB 650F, CRF 250/300, Sonic 125i, Monkey 125, Dax 125, CT 125
 
 ---
 
-## 🖥 สถาปัตยกรรมและโครงสร้างโปรเจกต์ (Project Architecture)
+## 🖥 Project Architecture
 
-```
+```text
 josave-tuner/
 │
-├── JosaveTuner.exe            # โปรแกรม GUI พร้อมใช้งาน (Modern Dark Automotive Studio)
-├── HondaFlashCLI.exe          # โปรแกรม Command Line สำหรับการสั่งงานผ่าน Terminal
-├── HondaFlashCore.cs          # แกนหลัก Protocol Engine (K-Line, ISO 14230, Crypto, FTDI Driver)
-├── EcmDatabase.cs             # ฐานข้อมูลกล่อง ECM 265+ รุ่น
-├── HondaFlashForm.cs          # ซอร์สโค้ด GUI (Windows Forms พร้อม Auto-Resizing & Hot-Plug)
-├── HondaFlashCLI.cs           # ซอร์สโค้ดคอนโซล CLI
-├── honda_flash.py             # ซอร์สโค้ดภาษา Python สำหรับ Cross-Platform
-├── TestRunner.cs              # ชุดทดสอบระบบอัตโนมัติ 21 ชุดทดสอบ (Automated Unit & Integration Tests)
-├── ecm_database.json          # ฐานข้อมูล ECM ในรูปแบบ JSON มาตรฐาน
-├── DOCUMENTATION.md           # เอกสารอธิบายโปรโตคอล K-Line และสูตรคณิตศาสตร์อย่างละเอียด
-├── build.bat                  # สคริปต์คอมไพล์และรันเทสอัตโนมัติ
-├── ftd2xx.dll                 # FTDI Direct D2XX Driver (32-bit/64-bit compatible)
-├── FTD2XX_NET.dll             # .NET Wrapper สำหรับ FTDI Driver
-├── app.ico                    # ไอคอนโปรแกรม High Resolution
-└── app_icon.png               # โลโก้โปรแกรม 3D Metallic Studio Badge
+├── JosaveTuner.exe            # Ready-to-use GUI (Modern Dark Automotive Studio)
+├── HondaFlashCLI.exe          # Command-line tool for terminal use
+├── HondaFlashCore.cs          # Core protocol engine (K-Line, ISO 14230, crypto, FTDI driver)
+├── EcmDatabase.cs             # Database of 265+ ECM models
+├── HondaFlashForm.cs          # GUI source (Windows Forms with auto-resizing and hot-plug detection)
+├── HondaFlashCLI.cs           # CLI source code
+├── honda_flash.py             # Cross-platform Python source
+├── TestRunner.cs              # 21 automated unit and integration tests
+├── ecm_database.json          # ECM database in standard JSON format
+├── DOCUMENTATION.md           # Detailed K-Line protocol and mathematical documentation
+├── build.bat                  # Automated build and test script
+├── ftd2xx.dll                 # FTDI Direct D2XX driver (32-bit / 64-bit compatible)
+├── FTD2XX_NET.dll             # .NET wrapper for the FTDI driver
+├── app.ico                    # High-resolution application icon
+└── app_icon.png               # 3D metallic studio badge logo
 ```
 
 ---
 
-## 🔌 แผนผังการต่อสายเคเบิ้ล K-Line (Hardware Pinout)
+## 🔌 K-Line Cable Hardware Pinout
 
-สายรีแมพมาตรฐาน Honda 4-Pin DLC (Data Link Connector):
+Standard Honda 4-pin DLC tuning cable:
 
-```
+```text
          [ Honda 4-Pin DLC Connector ]
               ┌───────────────┐
               │  (1)     (2)  │
               │  (3)     (4)  │
               └───────┬───────┘
                       │
-  ┌─────┬─────────────┴───────────────────────┬──────────────┐
-  │ Pin │ ชื่อสัญญาณ (Signal)                 │ การต่อใช้งาน │
-  ├─────┼─────────────────────────────────────┼──────────────┤
-  │ (1) │ K-Line (Data Tx/Rx Communication)   │ สาย K-Line   │
-  │ (2) │ Ground (GND)                        │ ขั้วลบ (-)    │
-  │ (3) │ Battery +12V (Ignition Switch Power)│ ไฟบวก (+12V) │
-  │ (4) │ SCS (Service Check Short - Option)  │ เว้นว่าง      │
-  └─────┴─────────────────────────────────────┴──────────────┘
+  ┌─────┬─────────────────────────────────────┬──────────────────────┐
+  │ Pin │ Signal                              │ Connection           │
+  ├─────┼─────────────────────────────────────┼──────────────────────┤
+  │ (1) │ K-Line (data transmission)          │ K-Line wire          │
+  │ (2) │ Ground (GND)                        │ Negative terminal (-)│
+  │ (3) │ Battery +12 V (ignition power)      │ Positive supply (+12V)│
+  │ (4) │ SCS (Service Check Short - optional)│ Leave unconnected    │
+  └─────┴─────────────────────────────────────┴──────────────────────┘
 ```
 
 > [!IMPORTANT]
-> ในการเชื่อมต่อกล่อง ECM ตัวรถ จะต้องเปิดสวิตช์กุญแจรถ (ON) หรือจ่ายไฟเลี้ยง 12V เข้ากล่อง เพื่อให้ MCU ของกล่องเริ่มทำงานและตอบสนองสัญญาณ K-Line
+> To communicate with the vehicle’s ECM, switch the ignition to ON or supply 12 V power to the ECM so its MCU can start and respond to K-Line signals.
 
 ---
 
-## 🛠 วิธีการคอมไพล์จากซอร์สโค้ด (Build Instructions)
+## 🛠 Build Instructions
 
-สามารถใช้ C# Compiler (`csc.exe`) ที่ติดตั้งมาพร้อมกับ Windows ได้ทันที โดยไม่ต้องติดตั้งซอฟต์แวร์เพิ่มเติม:
+The Windows C# compiler (`csc.exe`) can be used directly, with no additional software installation required:
 
-### คอมไพล์โปรแกรม GUI (JosaveTuner.exe):
+### Build the GUI application (`JosaveTuner.exe`)
+
 ```powershell
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /win32icon:app.ico /out:JosaveTuner.exe /r:FTD2XX_NET.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll HondaFlashCore.cs EcmDatabase.cs HondaFlashForm.cs
 ```
 
-### คอมไพล์โปรแกรม CLI (HondaFlashCLI.exe):
+### Build the CLI application (`HondaFlashCLI.exe`)
+
 ```powershell
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:exe /win32icon:app.ico /out:HondaFlashCLI.exe /r:FTD2XX_NET.dll HondaFlashCore.cs EcmDatabase.cs HondaFlashCLI.cs
 ```
 
-### หรือรันสคริปต์คอมไพล์และทดสอบทั้งหมดในขั้นตอนเดียว:
+### Or build and run all tests in one step
+
 ```powershell
 .\build.bat
 ```
 
 ---
 
-## 🧪 ผลการทดสอบระบบอัตโนมัติ (Automated Test Suite)
+## 🧪 Automated Test Suite Results
 
-รันชุดทดสอบผ่าน `TestRunner.exe`:
+Run the test suite using `TestRunner.exe`:
 
-```
+```text
 ===============================================================================
   JOSAVE TUNER - COMPREHENSIVE AUTOMATED TEST SUITE (K-LINE & FLASH ENGINE)
 ===============================================================================
@@ -166,47 +169,47 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:exe /win
 
 ---
 
-## 💻 การสั่งงานผ่าน Command Line (CLI)
+## 💻 Command-Line Usage (CLI)
 
 ```powershell
-# ตรวจสอบการเชื่อมต่อและอ่านข้อมูลกล่อง ECM
+# Check the connection and read ECM information
 .\HondaFlashCLI.exe info
 
-# ดูดไฟล์ ROM แท้จากกล่อง ECM
+# Read the original ROM file from the ECM
 .\HondaFlashCLI.exe read stock_backup.bin
 
-# เขียนไฟล์รีแมพลงกล่อง ECM (โหมดความเร็วสูง)
+# Write a remapped file to the ECM (high-speed mode)
 .\HondaFlashCLI.exe write tuned_map.bin --fast
 
-# ลบโค้ดความผิดปกติ (DTC)
+# Clear diagnostic trouble codes (DTCs)
 .\HondaFlashCLI.exe clear-dtc
 
-# รีเซ็ตกล่อง ECM
+# Reset the ECM
 .\HondaFlashCLI.exe reset-ecm
 
-# รีเซ็ตแฟลชเคาท์เตอร์ Shindengen
+# Reset the Shindengen flash counter
 .\HondaFlashCLI.exe reset-flash
 
-# แก้ไข Checksum ไฟล์ BIN
+# Repair the checksum in a BIN file
 .\HondaFlashCLI.exe fix-checksum my_map.bin
 
-# ปลดรหัสผ่านไฟล์ TunerPro XDF / ADX
+# Unlock a TunerPro XDF / ADX file
 .\HondaFlashCLI.exe unlock-xdf locked_definition.xdf
 
-# แปลงไฟล์ .ACG หรือ .ECU เป็น .BIN
+# Convert an .ACG or .ECU file to .BIN
 .\HondaFlashCLI.exe convert-acg encrypted_rom.acg
 .\HondaFlashCLI.exe convert-ecu encrypted_rom.ecu
 
-# ค้นหารุ่นรถในฐานข้อมูล
+# Search the model database
 .\HondaFlashCLI.exe list-db Wave
 ```
 
 ---
 
-## 📄 ข้อควรระวังและข้อตกลงการใช้งาน (Disclaimer)
+## 📄 Disclaimer
 
-* ซอฟต์แวร์นี้พัฒนาขึ้นเพื่อการศึกษา วิจัย และการปรับแต่งสมรรถนะเครื่องยนต์ในสนามแข่งหรือสถานที่ปิด
-* การปรับแต่งตารางน้ำมันและไฟจุดระเบิดมีความสำคัญอย่างยิ่งต่อความปลอดภัยและอายุการใช้งานของเครื่องยนต์ โปรดตรวจสอบความถูกต้องของไฟล์ BIN ก่อนทำการเขียนลงกล่องทุกครั้ง
+* This software is intended for education, research, and engine performance tuning on race tracks or in closed-course environments.
+* Fuel and ignition table adjustments can significantly affect safety and engine service life. Verify every BIN file before writing it to an ECU.
 
 ---
 
