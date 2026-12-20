@@ -35,93 +35,92 @@ sequenceDiagram
 
 ---
 
-## 3. รูปแบบแพ็กเก็ตและสูตร Checksum ของ Honda
+## 3. Format Paket dan Rumus Checksum Honda
 
-### โครงสร้างแพ็กเก็ต (Packet Format)
-$$\text{[Header]} + \text{[Length]} + \text{[Service / Data Bytes...]} + \text{[Checksum]}$$
+### Format Paket
+$$\text{[Header]} + \text{[Panjang]} + \text{[Layanan / Byte Data...]} + \text{[Checksum]}$$
 
 - **Header**:
-  - `0xFE`: Tester Present / Wakeup
-  - `0x72`: Diagnostic Data Request / Reset / DTC
-  - `0x7D` / `0x7E`: Keihin Service Packets
-  - `0x7B` / `0x7C`: Shindengen Service Packets
-- **Length**: ความยาวรวมทั้งหมดของแพ็กเก็ต (รวม Header, Length, Data และ Checksum)
-- **Checksum**: ผลลัพธ์จากการคำนวณแบบ **Two's Complement**
+  - `0xFE`: Tester Present / Wakeup (Penguji Hadir / Bangunkan)
+  - `0x72`: Diagnostic Data Request / Reset / DTC (Permintaan Data Diagnostik / Atur Ulang / DTC)
+  - `0x7D` / `0x7E`: Paket Layanan Keihin
+  - `0x7B` / `0x7C`: Paket Layanan Shindengen
+- **Length (Panjang)**: Total panjang keseluruhan paket (termasuk Header, Length, Data, dan Checksum)
+- **Checksum**: Hasil dari perhitungan **Two's Complement** (Komplemen Dua)
 
-### สูตรการคำนวณ Checksum ของ Honda (Checksum8BitHonda)
+### Rumus Perhitungan Checksum Honda (Checksum8BitHonda)
 $$\text{Checksum} = ((\sum_{i=0}^{N-1} \text{Byte}_i \oplus 0\text{xFF}) + 1) \ \& \ 0\text{xFF}$$
-หรือมีค่าเท่ากับ:
+Sebagai alternatif, rumus ini setara dengan:
 $$\text{Checksum} = (0\text{x}100 - (\sum \text{Byte}_i \ \& \ 0\text{xFF})) \ \& \ 0\text{xFF}$$
 
 ---
 
-## 4. ชุดคำสั่งมาตรฐาน (Command Reference)
+## 4. Referensi Perintah
 
-| คำสั่ง (Hex) | หน้าที่ | คำอธิบาย |
+| Perintah (Heksadesimal) | Fungsi | Deskripsi |
 | :--- | :--- | :--- |
-| `FE 04 72 8C` | **Wake-up / Tester Present** | ปลุกและตรวจสอบการเชื่อมต่อกับกล่อง ECM |
-| `72 05 00 F0 99` | **Read ECM ID (Table 00 F0)** | อ่านรหัสไอดีประจำตัวของกล่อง ECM |
-| `72 07 72 00 00 05 10` | **Read ECM ID (Table 00 Offset 00)** | คำสั่งอ่านรหัสกล่อง ECM แบบทางเลือก |
-| `7D 06 01 01 03 78` | **Read Flash Count (Keihin)** | อ่านจำนวนครั้งที่เคยเขียนแฟลชกล่อง Keihin |
-| `7B 06 02 01 03 79` | **Read Flash Count (Shindengen)** | อ่านจำนวนครั้งที่เคยเขียนแฟลชกล่อง Shindengen |
-| `72 05 60 01 28` | **Clear DTC** | ลบโค้ดประวัติความผิดปกติในหน่วยความจำ |
-| `72 05 60 03 26` | **Reset ECM** | รีเซ็ตค่าการปรับตัว (Adaptations) ของ ECM |
-| `7E 07 01 0E 01 90 DB` | **Set Fast Baud Rate (Keihin)** | สลับความเร็วสื่อสาร Keihin เป็น 62,500 baud |
-| `7C 07 02 0E 01 00 6C` | **Set Fast Baud Rate (Shindengen)** | สลับความเร็วสื่อสาร Shindengen เป็น 62,500 baud |
-| `7E 0B 01 0B 00 00 00 FF FF FF 6E` | **Erase Flash (Keihin)** | สั่งลบหน่วยความจำ Flash ของ Keihin |
-| `7C 0B 02 0B 00 00 00 FF FF FF 6F` | **Erase Flash (Shindengen)** | สั่งลบหน่วยความจำ Flash ของ Shindengen |
+| `FE 04 72 8C` | **Bangun (Wake-up) / Tester Present** | Membangunkan ECM dan memverifikasi koneksi. |
+| `72 05 00 F0 99` | **Baca ID ECM (Tabel 00 F0)** | Membaca kode identifikasi (ID) ECM. |
+| `72 07 72 00 00 05 10` | **Baca ID ECM (Tabel 00 Offset 00)** | Perintah alternatif untuk membaca kode identifikasi ECM. |
+| `7D 06 01 01 03 78` | **Baca Jumlah Flash (Keihin)** | Membaca berapa kali memori flash pada ECU Keihin telah ditulis |
+| `7B 06 02 01 03 79` | **Baca Jumlah Flash (Shindengen)** | Membaca berapa kali memori flash pada ECU Shindengen telah ditulis |
+| `72 05 60 01 28` | **Hapus DTC** | Menghapus kode masalah diagnostik (DTC) dari memori |
+| `72 05 60 03 26` | **Reset ECM** | Mengatur ulang nilai adaptasi ECM |
+| `7E 07 01 0E 01 90 DB` | **Atur Baud Rate Cepat (Keihin)** | Mengubah kecepatan komunikasi Keihin menjadi 62.500 baud |
+| `7C 07 02 0E 01 00 6C` | **Atur Baud Rate Cepat (Shindengen)** | Mengatur kecepatan komunikasi Shindengen ke 62.500 baud |
+| `7E 0B 01 0B 00 00 00 FF FF FF 6E` | **Hapus Flash (Keihin)** | Memberikan perintah untuk menghapus memori Flash Keihin |
+| `7C 0B 02 0B 00 00 00 FF FF FF 6F` | **Hapus Flash (Shindengen)** | Memberikan perintah untuk menghapus memori Flash Shindengen |
 
 ---
 
-## 5. อัลกอริทึมการถอดรหัส Seed-Key (Shindengen Security Access)
+## 5. Algoritme Dekripsi Seed-Key (Akses Keamanan Shindengen)
 
-กล่อง Shindengen (เช่น PCX160, Lead125 4V, Click160, ADV160, Giorno 125) ใช้ระบบความปลอดภัยแบบ Challenge-Response:
+Unit kontrol Shindengen (seperti yang terdapat pada PCX160, Lead125 4V, Click160, ADV160, dan Giorno 125) menggunakan sistem keamanan *challenge-response* (tantangan-respons):
 
-### 1. ขั้นตอน Write Key (เขียนแฟลช)
-1. โปรแกรมส่งคำขอ Seed: `7B 07 02 05 00 00 00 [Checksum]`
-2. กล่อง ECM ตอบกลับ Seed 2 ไบต์: $[S_0, S_1]$
-3. โปรแกรมค้นหา Signature `11 12 13 14 15 15 17` ในไฟล์ BIN
-4. ที่ตำแหน่งต่อจาก Signature โปรแกรมจะค้นหาตัวระบุ `0xEE` และ `0x00 / 0xFF` เพื่อดึงค่าพารามิเตอร์ 3 ตัว:
+### 1. Prosedur Penulisan Kunci (Flash)
+1. Program mengirimkan permintaan *Seed* (nilai awal): `7B 07 02 05 00 00 00 [Checksum]`
+2. ECM merespons dengan *Seed* 2-byte: $[S_0, S_1]$
+3. Program mencari tanda pengenal (*signature*) `11 12 13 14 15 15 17` di dalam berkas BIN.
+4. Setelah tanda pengenal tersebut, program mencari identifier `0xEE` beserta `0x00 / 0xFF` untuk mengekstrak tiga nilai parameter:
    - $V_5 = \text{LittleEndian}(\text{BIN}[0..1])$
    - $V_6 = \text{LittleEndian}(\text{BIN}[2..3])$
    - $V_7 = \text{LittleEndian}(\text{BIN}[4..5])$
-5. คำนวณรหัสกุญแจ (Key):
+5. Hitung kode kunci (Key):
    $$\text{SeedValue} = (S_0 \ll 8) \mid S_1$$
    $$V_8 = (V_6 \times (\text{SeedValue} + V_5)) \ \& \ 0\text{xFFFF}$$
-   $$\text{KeyValue} = \begin{cases} (V_8 + (\text{SeedValue} \pmod{V_7})) \ \& \ 0\text{xFFFF} & \text{ถ้า } V_7 > 0 \\ (V_8 + \text{SeedValue}) \ \& \ 0\text{xFFFF} & \text{ถ้า } V_7 = 0 \end{cases}$$
-6. ส่งรหัสตอบกลับไปยัง ECM: `7B 07 02 06 [Key_High] [Key_Low] [Checksum]`
+   $$\text{KeyValue} = \begin{cases} (V_8 + (\text{SeedValue} \pmod{V_7})) \ \& \ 0\text{xFFFF} & \text{jika } V_7 > 0 \\ (V_8 + \text{SeedValue}) \ \& \ 0\text{xFFFF} & \text{jika } V_7 = 0 \end{cases}$$
+6. Kirim kode respons ke ECM: `7B 07 02 06 [Key_High] [Key_Low] [Checksum]`
 
-### 2. ขั้นตอน Recovery Key (กู้ชีพกล่อง)
-- ค้นหา Signature `91 91 0D 00 9E 8D` แล้วดึงพารามิเตอร์ 6 ไบต์ด้านหน้าเพื่อคำนวณกุญแจกู้คืน
-
+### 2. Prosedur Kunci Pemulihan (Pemulihan Perangkat)
+- Temukan signature `91 91 0D 00 9E 8D` dan ekstrak 6 byte yang mendahuluinya untuk menghitung kunci pemulihan.
 ---
 
-## 6. อัลกอริทึมการคำนวณ Checksum ไฟล์ BIN
+## 6. Algoritma Perhitungan Checksum Berkas BIN
 
-### 1. กล่อง Keihin (8-bit Sum)
-- คำนวณผลรวม 8-bit ของทุกไบต์ในไฟล์ ยกเว้นตำแหน่ง `ChecksumOffset`
+### 1. ECU Keihin (Penjumlahan 8-bit)
+- Hitung jumlah 8-bit dari semua byte di dalam berkas, tidak termasuk byte pada posisi `ChecksumOffset`:
 $$\text{Sum} = \sum_{i \neq \text{ChecksumOffset}} \text{BIN}[i] \pmod{256}$$
-- กำหนดค่า Checksum:
+- Tetapkan nilai checksum:
 $$\text{BIN}[\text{ChecksumOffset}] = (-\text{Sum}) \ \& \ 0\text{xFF}$$
-- ส่งผลให้ $\sum_{i=0}^{\text{FileSize}-1} \text{BIN}[i] \equiv 0 \pmod{256}$
+- Hasilnya adalah: $\sum_{i=0}^{\text{FileSize}-1} \text{BIN}[i] \equiv 0 \pmod{256}$
 
-### 2. กล่อง Shindengen (32-bit Little-Endian Sum)
-- ค้นหา Signature `11 12 13 14 15 15 17` และตัวระบุ `D0 07` เพื่อหาตำแหน่ง Checksum (ขนาด 4 ไบต์)
-- คำนวณผลรวม 32-bit ของข้อมูลก่อนและหลังช่อง Checksum:
+### 2. ECU Shindengen (Penjumlahan 32-bit Little-Endian)
+- Cari tanda pengenal (signature) `11 12 13 14 15 15 17` serta identifier `D0 07` untuk menemukan posisi checksum (berukuran 4 byte).
+- Hitung jumlah 32-bit (32-bit sum) dari data yang berada sebelum dan sesudah kolom checksum tersebut:
 $$\text{TotalSum} = \sum \text{WordsBefore} + \sum \text{WordsAfter}$$
-- คำนวณค่า Checksum 32-bit:
+- Hitung checksum 32-bit:
 $$\text{Checksum32} = (0 - \text{TotalSum}) \ \& \ 0\text{xFFFFFFFF}$$
-- บันทึกค่า 4 ไบต์แบบ Little-Endian ลงในตำแหน่ง Checksum ของไฟล์
+- Tulis nilai 4-byte tersebut dalam format Little-Endian ke lokasi checksum di dalam berkas.
 
 ---
 
-## 7. เครื่องมือปลดรหัส TunerPro และแปลงไฟล์
+## 7. Alat Penghapus Kata Sandi dan Konversi Berkas TunerPro
 
-### TunerPro Password Remover
-- **Master Key**: `$9Ad0$!#*)1QqPow^`
-- **Algorithm**: `MD5(MasterKey)` สร้าง Key 128-bit แล้วถอดรหัสด้วย `RC4`
-- โปรแกรมจะตัดแท็ก `<openpassword>` และ `<modifypassword>` ออก พร้อมปรับแก้ `<flags>` ให้ไฟล์เปิดได้ทันทีโดยไม่ต้องใส่รหัส
+### Penghapus Kata Sandi TunerPro
+- **Kunci Utama (Master Key)**: `$9Ad0$!#*)1QqPow^`
+- **Algoritme**: `MD5(MasterKey)` menghasilkan kunci 128-bit, yang kemudian digunakan untuk dekripsi melalui `RC4`.
+- Program ini menghapus tag `<openpassword>` dan `<modifypassword>` serta mengubah atribut `<flags>`, sehingga berkas dapat langsung dibuka tanpa memerlukan kata sandi.
 
-### ACG & ECU Decrypter
-- **.ACG Key**: `@Shinden@9919` (ถอดรหัสด้วย Rijndael CBC Mode)
-- **.ECU Key**: `@ecu_homdaa!&2023*mnhdaK#^&hcbaHBQD@0lanmBV#!` (ถอดรหัสด้วย Rijndael CBC Mode)
+### Dekripter ACG & ECU
+- **Kunci .ACG**: `@Shinden@9919` (Didekripsi menggunakan Rijndael CBC Mode)
+- **Kunci .ECU**: `@ecu_homdaa!&2023*mnhdaK#^&hcbaHBQD@0lanmBV#!` (Didekripsi menggunakan Rijndael CBC Mode)
