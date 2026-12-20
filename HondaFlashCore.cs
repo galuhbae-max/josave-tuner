@@ -1660,12 +1660,12 @@ namespace RemixHondaFlash
             {
                 case 1:
                     dtc.CodeName = "MAP Sensor";
-                    dtc.DescriptionTh = "เซ็นเซอร์แรงดันไอดี (MAP) ผิดปกติ";
+                    dtc.DescriptionTh = "Intake manifold pressure sensor (MAP) ผิดปกติ";
                     dtc.DescriptionEn = "Manifold Absolute Pressure sensor malfunction";
                     break;
                 case 7:
                     dtc.CodeName = "ECT/EOT Sensor";
-                    dtc.DescriptionTh = "เซ็นเซอร์อุณหภูมิเครื่องยนต์ (ECT/EOT) ผิดปกติ";
+                    dtc.DescriptionTh = "Engine temperature sensor (ECT/EOT) ผิดปกติ";
                     dtc.DescriptionEn = "Engine Temperature sensor malfunction";
                     break;
                 case 8:
